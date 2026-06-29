@@ -53,7 +53,7 @@ def main():
     # ---------------- Target Encoding ----------------
     #high cardinality
     df["Team_ID"] = ["Team_" + str(np.random.randint(1, 150))
-                     for _ in range(len(df))]
+    for _ in range(len(df))]
 
     if TargetEncoder is not None:
 
@@ -108,6 +108,16 @@ def main():
 
     predictions=model.predict(X_test)
     print(predictions)
+
+    actual_wins=Y_test.head(3).values
+    predicted_wins=predictions[:3]
+    for i in range(3):
+        predicted=round(predicted_wins[i])
+        actual=actual_wins[i]
+        difference=abs(actual-predicted)
+        print(f"Model Gussed:{predicted}")
+        print(f"Real Answer:{actual}")
+        print(f"Difference:{difference}")
 
 if __name__ == "__main__":
     main()
