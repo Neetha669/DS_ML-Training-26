@@ -1,0 +1,37 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.preprocessing import LabelEncoder, StandardScaler, MinMaxScaler
+
+df = pd.read_csv("fe.csv")
+
+print(df.head())
+print(df.isnull().sum())
+
+df["Age"].fillna(df["Age"].median(), inplace=True)
+df["Spending"].fillna(df["Spending"].median(), inplace=True)
+df["Visits_Per_Month"].fillna(df["Visits_Per_Month"].median(), inplace=True)
+
+encoder = LabelEncoder()
+df["City"] = encoder.fit_transform(df["City"])
+
+scaler = StandardScaler()
+df[["Age", "Spending"]] = scaler.fit_transform(df[["Age", "Spending"]])
+
+minmax = MinMaxScaler()
+df[["Visits_Per_Month"]] = minmax.fit_transform(df[["Visits_Per_Month"]])
+
+print(df.head())
+
+plt.figure(figsize=(6,4))
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap="coolwarm")
+plt.show()
+
+plt.figure(figsize=(6,4))
+sns.boxplot(x=df["Age"])
+plt.show()
+
+outliers = df[df["Age"] > 100]
+print("Outliers:")
+print(outliers)
